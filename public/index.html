@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>STEGNATOR — Image Steganography</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>STEGNATOR</h1>
+            <p class="subtitle">Hide secret UTF-8 messages inside images using LSB steganography</p>
+        </header>
+
+        <nav class="tabs" role="tablist">
+            <button class="tab active" data-tab="encode" role="tab" aria-selected="true">Encode Message</button>
+            <button class="tab" data-tab="decode" role="tab" aria-selected="false">Decode Message</button>
+        </nav>
+
+        <!-- ENCODE PANEL -->
+        <section id="encode-panel" class="panel active">
+            <form id="encode-form">
+                <label class="dropzone" id="encode-dropzone">
+                    <input type="file" id="encode-file" accept="image/*" required hidden />
+                    <span class="dropzone-text" id="encode-file-label">
+                        Click or drag &amp; drop an image (PNG, JPG, WebP, etc.)
+                    </span>
+                    <img id="encode-preview" class="preview hidden" alt="Preview" />
+                </label>
+
+                <div class="field">
+                    <label for="encode-message">Secret Message</label>
+                    <textarea id="encode-message" rows="4" placeholder="Type the message you want to hide..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn primary" id="encode-btn">Stegnate &amp; Download PNG</button>
+            </form>
+            <div id="encode-status" class="status hidden"></div>
+        </section>
+
+        <!-- DECODE PANEL -->
+        <section id="decode-panel" class="panel">
+            <form id="decode-form">
+                <label class="dropzone" id="decode-dropzone">
+                    <input type="file" id="decode-file" accept="image/png" required hidden />
+                    <span class="dropzone-text" id="decode-file-label">
+                        Click or drag &amp; drop a stegnated PNG image
+                    </span>
+                    <img id="decode-preview" class="preview hidden" alt="Preview" />
+                </label>
+
+                <button type="submit" class="btn primary" id="decode-btn">Decode Message</button>
+            </form>
+
+            <div id="decode-result" class="result hidden">
+                <div class="result-header">
+                    <span>Decoded Message</span>
+                    <button type="button" class="btn small" id="copy-btn">Copy</button>
+                </div>
+                <pre id="decode-output"></pre>
+            </div>
+            <div id="decode-status" class="status hidden"></div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
