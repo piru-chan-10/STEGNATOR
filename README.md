@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # STEGNATOR WebApp
 
 A Node.js & Express web application powered by the custom `STEGNATOR` LSB (Least Significant Bit) steganography library. Hide UTF-8 text messages inside images and decode hidden messages from stegnated PNGs.
@@ -55,3 +56,7 @@ git branch -M main
 git remote add origin <your-repo-url>
 git push -u origin main
 ```
+=======
+# STEGNATOR
+a steganography web-app 
+>>>>>>> b1aecf0743ec8ffb57df728ce714f6f47243a632
